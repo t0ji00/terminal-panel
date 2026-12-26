@@ -1,0 +1,6 @@
+comandos.json
+auto-no
+*.respaldo-*
+.comandos-*
+__pycache__/
+.DS_Store
