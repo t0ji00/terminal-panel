@@ -34,3 +34,9 @@ Añade esta línea a `~/.zshrc` y abre una ventana nueva:
 ## Privacidad
 
 Todo se queda en el Mac. Los comandos guardados están en `~/.config/panel/comandos.json`, que git ignora. La tecla `h` lee el último comando de `~/.zsh_history` para guardarlo si quieres.
+
+## Licencia
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): puedes usarlo, modificarlo y compartirlo, pero no con fines comerciales.
+
+Required Notice: Copyright t0ji00
