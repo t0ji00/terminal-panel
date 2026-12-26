@@ -1,0 +1,21 @@
+[package]
+name = "panel"
+version = "2.0.0"
+edition = "2024"
+license-file = "LICENSE.md"
+description = "Panel izquierdo para la app Terminal de macOS"
+publish = false
+
+[dependencies]
+nix = { version = "0.32.0", default-features = false, features = ["event", "resource", "signal", "fs"] }
+rustix = { version = "1.1.7", default-features = false, features = ["std", "termios"] }
+serde_json = "1.0.157"
+unicode-width = "0.2.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

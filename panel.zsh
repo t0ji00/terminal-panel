@@ -18,7 +18,8 @@ panel() {
     print -u2 'Uso: panel | panel auto si | panel auto no'; return 1
   fi
   if ! command -v tmux >/dev/null; then print -u2 'Falta tmux.'; return 1; fi
-  local -a lado=(split-window -hbf -l 34 -c "$PWD" "exec python3 ${(q)dir}/panel.py")
+  if [[ ! -x $dir/panel ]]; then print -u2 "Falta el programa $dir/panel. Vuelve a instalarlo con instalar.sh"; return 1; fi
+  local -a lado=(split-window -hbf -l 34 -c "$PWD" "exec ${(q)dir}/panel")
   if [[ $TMUX == */panel,* ]]; then
     local id=$(tmux list-panes -F '#{?@panel,#{pane_id},}' | grep -m1 %)
     if [[ -n $id ]]; then tmux select-pane -t $id; else tmux $lado; fi
